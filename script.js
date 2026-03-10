@@ -1,136 +1,82 @@
 const form = document.querySelector("#userForm");
-
-const nameInput = document.querySelector("#name");
-const emailInput = document.querySelector("#email");
-const phoneInput = document.querySelector("#phone");
-const dobInput = document.querySelector("#dob");
-const passwordInput = document.querySelector("#password");
-const confirmPasswordInput = document.querySelector("#confirmPassword");
-const terms = document.querySelector("#terms");
-
-const ageDisplay = document.querySelector("#ageDisplay");
-const voteStatus = document.querySelector("#voteStatus");
-
-const userList = document.querySelector("#userList");
-
 let users = JSON.parse(localStorage.getItem("users")) || [];
 
-displayUsers();
+// inputs select
+const nameInput = document.querySelector("#name");
+const email = document.querySelector("#email");
+const phone = document.querySelector("#phone");
+const dob = document.querySelector("#dob");
+const password = document.querySelector("#password");
+const confirmPassword = document.querySelector("#confirmPassword");
+const terms = document.querySelector("#terms");
 
+// form submit event
 form.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
-    clearErrors();
-
-    let name = nameInput.value.trim();
-    let email = emailInput.value.trim();
-    let phone = phoneInput.value.trim();
-    let password = passwordInput.value;
-    let confirmPassword = confirmPasswordInput.value;
-
-    let valid = true;
-
-    /* Name validation */
-
-    if (name.length < 3) {
-        document.querySelector("#nameError").innerText = "Name must be at least 3 characters";
-        valid = false;
+    if (nameInput.value.length < 3) {
+        alert("Name must be at least 3 characters");
+        return;
     }
 
-    /* Email validation */
-
-    let emailPattern = /^\S+@\S+\.\S+$/;
-
-    if (!emailPattern.test(email)) {
-        document.querySelector("#emailError").innerText = "Invalid email";
-        valid = false;
+    if (!email.value.includes("@")) {
+        alert("Invalid Email");
+        return;
     }
 
-    /* Phone validation */
-
-    if (phone.length !== 10) {
-        document.querySelector("#phoneError").innerText = "Phone must be 10 digits";
-        valid = false;
+    if (phone.value.length !== 10) {
+        alert("Phone number must be 10 digits");
+        return;
     }
 
-    /* Password validation */
-
-    if (password.length < 6) {
-        document.querySelector("#passError").innerText = "Password must be 6 characters";
-        valid = false;
+    if (password.value.length < 6) {
+        alert("Password must be at least 6 characters");
+        return;
     }
 
-    /* Confirm password */
-
-    if (password !== confirmPassword) {
-        document.querySelector("#confirmError").innerText = "Passwords do not match";
-        valid = false;
+    if (password.value !== confirmPassword.value) {
+        alert("Passwords do not match");
+        return;
     }
-
-    /* Terms */
 
     if (!terms.checked) {
-        document.querySelector("#termsError").innerText = "Accept Terms";
-        valid = false;
+        alert("Accept terms first");
+        return;
     }
 
-    if (!valid) return;
+    const birthDate = new Date(dob.value);
+    const today = new Date();
 
-
-    /* Age Calculation */
-
-    let dob = new Date(dobInput.value);
-    let today = new Date();
-
-    let age = today.getFullYear() - dob.getFullYear();
-
-    ageDisplay.innerText = "Age: " + age;
-
-
-    /* Voting Eligibility */
+    let age = today.getFullYear() - birthDate.getFullYear();
 
     let votingStatus = "";
 
     if (age >= 18) {
         votingStatus = "Eligible for Voting";
-    }
-    else {
+    } else {
         votingStatus = "Not Eligible for Voting";
     }
 
-    voteStatus.innerText = votingStatus;
-
-
-    /* Create user object */
-
-    let user = {
-        name: name,
-        email: email,
-        phone: phone,
+    const user = {
+        name: nameInput.value,
+        email: email.value,
+        phone: phone.value,
         age: age,
         votingStatus: votingStatus
     };
 
-
-    /* Store in localStorage */
+    let users = JSON.parse(localStorage.getItem("users")) || [];
 
     users.push(user);
 
     localStorage.setItem("users", JSON.stringify(users));
 
-
-    /* Show users */
-
-    displayUsers();
-
-
-    /* Reset form */
+    alert("User Registered Successfully");
 
     form.reset();
 
 });
-
 
 /* Display Users */
 
@@ -206,6 +152,12 @@ document.querySelector("#search").addEventListener("keyup", function () {
 });
 
 
+form.addEventListener("submit", function (event) {
+
+    // registration code
+
+});
+
 /* Sort */
 
 let isAscending = true;
@@ -218,8 +170,7 @@ function sortUsers() {
 
         document.querySelector("#sortBtn").innerText = "Sort by Name (DESC)";
 
-    }
-    else {
+    } else {
 
         users.sort((a, b) => b.name.localeCompare(a.name));
 
@@ -230,7 +181,6 @@ function sortUsers() {
     isAscending = !isAscending;
 
     displayUsers();
-
 }
 
 
