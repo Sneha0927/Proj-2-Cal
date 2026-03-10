@@ -3,95 +3,158 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>User Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Registration | Voting Eligibility</title>
+    <meta name="description"
+        content="A professional user registration form with age validation, voting eligibility check, and data management features.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
     <div class="container">
+        <header>
+            <h1>Registration Portal</h1>
+            <p>Enter your details below to register and verify your voting eligibility status.</p>
+        </header>
 
-        <!-- LEFT CARD -->
+        <main>
+            <!-- Phase 2: Create Form UI -->
+            <section class="form-section glass-card">
+                <form id="registrationForm" novalidate>
+                    <div class="form-grid">
+                        <!-- Task 5: Full Name -->
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="John Doe">
+                            <span class="error-message" id="nameError"></span>
+                        </div>
 
-        <div class="card">
+                        <!-- Task 6: Email -->
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="john@example.com">
+                            <span class="error-message" id="emailError"></span>
+                        </div>
 
-            <h2>Create Account</h2>
-            <p>Register to check your voting eligibility</p>
+                        <!-- Task 7: Phone Number -->
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="1234567890">
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
 
-            <form id="userForm">
+                        <!-- Task 8: DOB -->
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob">
+                            <span class="error-message" id="dobError"></span>
+                        </div>
 
-                <label>Full Name</label>
-                <input type="text" id="name" placeholder="John Doe">
+                        <!-- Task 9: Gender -->
+                        <div class="form-group full-width">
+                            <label>Gender Selection</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="gender" value="Male" checked>
+                                    <span>Male</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="gender" value="Female">
+                                    <span>Female</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="gender" value="Other">
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                        </div>
 
-                <label>Email Address</label>
-                <input type="email" id="email" placeholder="john@example.com">
+                        <!-- Task 10: Country -->
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <select id="country">
+                                <option value="">Identify Country</option>
+                                <option value="India">India</option>
+                                <option value="USA">USA</option>
+                                <option value="UK">UK</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Australia">Australia</option>
+                            </select>
+                            <span class="error-message" id="countryError"></span>
+                        </div>
 
-                <label>Phone Number</label>
-                <input type="text" id="phone" placeholder="1234567890">
+                        <!-- Task 11: Password -->
+                        <div class="form-group">
+                            <label for="password">Security Password</label>
+                            <input type="password" id="password" placeholder="••••••••">
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
 
-                <label>Date of Birth</label>
-                <input type="date" id="dob">
+                        <!-- Task 12: Confirm Password -->
+                        <div class="form-group">
+                            <label for="confirmPassword">Verify Password</label>
+                            <input type="password" id="confirmPassword" placeholder="••••••••">
+                            <span class="error-message" id="confirmPasswordError"></span>
+                        </div>
+                    </div>
 
-                <label>Gender</label>
-                <div class="gender">
-                    <label><input type="radio" name="gender"> Male</label>
-                    <label><input type="radio" name="gender"> Female</label>
-                    <label><input type="radio" name="gender"> Other</label>
+                    <!-- Task 13: Terms & Conditions -->
+                    <div class="form-group full-width" style="margin-top: 1rem;">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="terms">
+                            <span>I accept the institutional terms and conditions</span>
+                        </label>
+                        <span class="error-message" id="termsError"></span>
+                    </div>
+
+                    <!-- Task 14: Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Complete Registration</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Phase 8: Display Stored Users -->
+            <section class="list-section">
+                <div class="list-header">
+                    <div class="search-container">
+                        <input type="text" id="searchUser" placeholder="Search by name...">
+                    </div>
+                    <button class="btn btn-secondary" id="sortAgeBtn">Sort by Age</button>
                 </div>
 
-                <label>Country</label>
-                <select id="country">
-                    <option>Select a country</option>
-                    <option>India</option>
-                    <option>USA</option>
-                    <option>Canada</option>
-                </select>
-
-                <label>Password</label>
-                <input type="password" id="password">
-
-                <label>Confirm Password</label>
-                <input type="password" id="confirmPassword">
-
-                <div class="terms">
-                    <input type="checkbox" id="terms">
-                    <label for="terms">I agree to the Terms & Conditions</label>
+                <div class="list-card">
+                    <div class="table-wrapper">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>Identity Details</th>
+                                    <th>Age</th>
+                                    <th>Voting Eligibility</th>
+                                    <th>Management</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- Users will be dynamically injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="noUsersMessage" class="empty-state hidden">
+                        <p>No records found in the registration system.</p>
+                    </div>
                 </div>
-
-                <button class="register-btn">Register</button>
-
-            </form>
-
-        </div>
-
-
-
-        <!-- RIGHT CARD -->
-
-        <div class="card">
-
-            <h2>Registered Users</h2>
-            <p>Manage users and voting eligibility</p>
-
-            <div class="search-box">
-
-                <input type="text" id="search" placeholder="Search by name...">
-
-                <button id="sortBtn" onclick="sortUsers()">Sort by Name (ASC)</button>
-
-            </div>
-
-            <div id="userList">
-
-                <p style="opacity:0.7">No registered users yet.</p>
-
-            </div>
-
-        </div>
-
+            </section>
+        </main>
     </div>
-    <script src="script.js"></script>
 
+    <!-- Task 3: Link JS -->
+    <script src="script.js"></script>
 </body>
 
 </html>
